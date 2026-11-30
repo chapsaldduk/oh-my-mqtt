@@ -97,7 +97,7 @@ export const useRecorderStore = create<RecorderState>((set, get) => ({
     set((state) => ({
       isRecording: false,
       currentSession: null,
-      sessions: [...state.sessions, completed],
+      sessions: [completed, ...state.sessions],
     }));
   },
 
@@ -241,7 +241,7 @@ export const useRecorderStore = create<RecorderState>((set, get) => ({
   },
 
   loadSessions: async () => {
-    const sessions = await db.recordings.toArray();
+    const sessions = await db.recordings.orderBy('startedAt').reverse().toArray();
     set({ sessions });
   },
 
